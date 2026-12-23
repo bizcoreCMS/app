@@ -4,7 +4,7 @@
 
 BIZCORE is an all-in-one SaaS workspace for AI assistance, messaging, scheduling, documents, storage, and apps.
 
-> **Status:** Part A development foundation. Do not start Part B until the owner confirms the Codespaces browser preview opens.
+> **Status:** The owner confirmed the Codespaces preview opens. Prompt 5 section 1 (admin access and roles) is implemented on its feature branch; later portal sections remain pending the owner's instruction to continue.
 
 ## Features planned
 
@@ -22,9 +22,9 @@ BIZCORE is an all-in-one SaaS workspace for AI assistance, messaging, scheduling
 | MemberHub | Shared team workspace with seats and access controls |
 | Administration | Members, billing, security, and system health |
 
-## Proposed plans
+## Initial plan requirements
 
-These are product requirements, not configured billing or seeded database records.
+These approved starting values are product requirements, not configured billing or seeded database records. The catalog requirements and billing rules are documented in [docs/PLANS.md](docs/PLANS.md).
 
 | Plan | Monthly | Yearly | Assistant per month | Storage | Team seats | White label | Support | Paid app downloads |
 |---|---:|---:|---:|---:|---:|---|---|---|
@@ -60,12 +60,16 @@ These are product requirements, not configured billing or seeded database record
 
 1. Create or select the owner's private `bizcore` repository and create the `development` branch. The current checkout remote is a different public repository; see [Development environment](docs/DEVELOPMENT.md#current-repository-and-branch-status) before pushing.
 2. Open the `development` branch on GitHub and select **Code → Codespaces → Create codespace**.
-3. Wait for the devcontainer setup to finish, then run:
+3. Wait for the devcontainer setup to finish. On first setup, initialize the administrator roles and create the first Super Admin:
 
    ```bash
+   php artisan db:seed --class=AdminAccessSeeder
+   php artisan admin:create-super-admin
    npm run build
    php artisan serve --host=0.0.0.0 --port=8000
    ```
+
+   The provisioning command prompts for the account name and email and asks for the password twice without displaying it. Sign in at `/admin`, then complete the required authenticator setup and save the recovery codes. Do not run the provisioning command again if an active Super Admin already exists.
 
 4. In the Codespaces **Ports** tab, open port 8000 in the browser. Stop the codespace when finished to conserve compute hours; delete unused codespaces to reclaim storage.
 

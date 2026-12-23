@@ -1,6 +1,6 @@
 # Development environment
 
-This guide covers Part A only. Do not begin Part B until the owner has opened the Codespaces browser preview and confirmed it works.
+This guide documents the development environment and the initial administrator access setup. The owner has confirmed that the Codespaces browser preview opens; implement later Prompt 5 sections only when authorized to continue.
 
 ## Current repository and branch status
 
@@ -60,15 +60,24 @@ No AI provider account is needed for Part A. Choose one only when Prompt 4 requi
 
 1. After the owner has the private `bizcore` repository and `development` branch, open that branch on GitHub and select **Code → Codespaces → Create codespace on development**. The committed `.devcontainer` configuration builds PHP 8.4, Composer, the Laravel CLI, Node.js LTS, and MariaDB.
 2. Wait for the post-create setup to finish. It installs dependencies, generates a local app key, and runs migrations against the private Codespaces MariaDB service.
-3. In the Codespaces terminal run:
+3. In the Codespaces terminal, initialize the system administrator roles and provision the first Super Admin:
+
+   ```bash
+   php artisan db:seed --class=AdminAccessSeeder
+   php artisan admin:create-super-admin
+   ```
+
+   Enter the account name and email, then enter a strong password twice at the hidden prompts. Keep the password in the owner's password manager. The command will refuse to provision another account while an active Super Admin exists.
+
+4. Build the frontend and start the local server:
 
    ```bash
    npm run build
    php artisan serve --host=0.0.0.0 --port=8000
    ```
 
-4. Open **Ports**, find port 8000, and select **Open in Browser**. Keep the port private; do not make the development preview public.
-5. Stop the codespace when finished. Resuming the same stopped codespace restores its files and database volume. Remove unused codespaces to reclaim storage.
+5. Open **Ports**, find port 8000, and select **Open in Browser**. Keep the port private; do not make the development preview public.
+6. Stop the codespace when finished. Resuming the same stopped codespace restores its files and database volume. Remove unused codespaces to reclaim storage.
 
 ## Laravel and host compatibility
 
@@ -78,7 +87,7 @@ Laravel 13 is the current major release checked for this setup ([release notes a
 
 | Library | Part A decision |
 |---|---|
-| Laravel starter kit | Deferred until the login feature is approved; avoid adding starter-kit authentication before Part B. |
+| Laravel starter kit | Not used for Prompt 5 section 1; Fortify provides the authentication backend without adding a starter-kit UI. |
 | Spatie Permission / Activitylog | Deferred until the relevant permission and audit features are built. |
 | Sanctum / Cashier | Deferred until API authentication and billing are built. |
 | FullCalendar / Tiptap | Deferred until Calendar or WordHub is built. |
@@ -87,3 +96,9 @@ Laravel 13 is the current major release checked for this setup ([release notes a
 | Redis | Not included; the current foundation does not require it. |
 
 This foundation uses Blade, Livewire, Livewire's bundled Alpine.js, Tailwind CSS, JavaScript, HTML, CSS, Vite, and Bootstrap Icons. Packages for other features should be added only when those features are built.
+
+### Prompt 5, section 1 authentication package review
+
+Laravel Fortify v1.45.0 was selected for the admin login and TOTP backend. It is MIT-licensed and its stable release supports PHP 8.2+ and Laravel 12/13. The signed v1.45.0 release was published December 8, 2026. It includes fixes for Fortify advisories GHSA-j2hx-42rj-gx4f and GHSA-72pr-vgpx-x986; `composer audit` reported no advisories for the resolved dependency set.
+
+Fortify brings `pragmarx/google2fa` v9.1.0 (MIT; PHP 8 compatible, 9.x supported for security fixes), `bacon/bacon-qr-code` v3.1.1 (BSD-2-Clause; PHP 8.1+), and `laravel/passkeys` v0.3.1 (MIT; Laravel 12/13 compatible). Passkeys are a Fortify dependency and will not be enabled as an application feature in this section.
