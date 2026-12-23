@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -31,6 +32,10 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'admin_suspended_at' => 'datetime',
             'password' => 'hashed',
+            'trial_started_at' => 'datetime',
+            'trial_ends_at' => 'datetime',
+            'terms_accepted_at' => 'datetime',
+            'privacy_accepted_at' => 'datetime',
         ];
     }
 
@@ -38,6 +43,11 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(AdminRole::class, 'admin_role_user')
             ->withTimestamps();
+    }
+
+    public function membershipPlan(): BelongsTo
+    {
+        return $this->belongsTo(MembershipPlan::class);
     }
 
     public function hasAdminRole(string $slug): bool

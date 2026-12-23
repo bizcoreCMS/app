@@ -8,7 +8,23 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
-    <title>@yield ('title', config('app.name', 'BIZCORE'))</title>
+    <title>@yield ('title', $metaTitle ?? config('app.name', 'BIZCORE'))</title>
+    @isset ($metaDescription)
+        <meta name="description" content="{{ $metaDescription }}" />
+    @endisset
+    @isset ($canonicalUrl)
+        <link rel="canonical" href="{{ $canonicalUrl }}" />
+        <meta property="og:url" content="{{ $canonicalUrl }}" />
+        <meta property="og:site_name" content="BIZCORE" />
+        <meta property="og:type" content="{{ $openGraphType ?? 'website' }}" />
+        <meta property="og:title" content="{{ $metaTitle ?? config('app.name', 'BIZCORE') }}" />
+        @isset ($metaDescription)
+            <meta property="og:description" content="{{ $metaDescription }}" />
+        @endisset
+    @endisset
+    @isset ($robotsDirective)
+        <meta name="robots" content="{{ $robotsDirective }}" />
+    @endisset
     <script>
         (() => {
             const storedMode = localStorage.getItem('bizcore-theme');

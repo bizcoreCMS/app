@@ -51,5 +51,15 @@ class FortifyServiceProvider extends ServiceProvider
         RateLimiter::for('two-factor', function (Request $request) {
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });
+
+        RateLimiter::for('member-login', function (Request $request) {
+            return Limit::perMinute(5)->by(
+                Str::lower((string) $request->input('email')).'|'.$request->ip(),
+            );
+        });
+
+        RateLimiter::for('member-registration', function (Request $request) {
+            return Limit::perMinute(5)->by($request->ip());
+        });
     }
 }

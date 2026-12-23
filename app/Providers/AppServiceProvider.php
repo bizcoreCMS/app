@@ -3,13 +3,16 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Models\PublicPage;
 use App\Services\AdminAuditLogger;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\View as ViewInstance;
 use Laravel\Fortify\Events\RecoveryCodeReplaced;
 use Laravel\Fortify\Events\RecoveryCodesGenerated;
 use Laravel\Fortify\Events\TwoFactorAuthenticationChallenged;
@@ -29,6 +32,19 @@ class AppServiceProvider extends ServiceProvider
                 ? $user->hasPermissionTo($ability)
                 : null;
         });
+
+        View::composer(
+            ['components.public-navigation', 'components.public-footer'],
+            function (ViewInstance $view): void {
+                $view->with(
+                    'publishedPublicPages',
+                    PublicPage::query()
+                        ->whereNotNull('published_at')
+                        ->orderBy('published_navigation_order')
+                        ->get(),
+                );
+            },
+        );
 
         Event::listen(Login::class, function (Login $event): void {
             if ($event->guard === 'admin' && $event->user instanceof User) {

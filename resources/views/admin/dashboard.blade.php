@@ -36,6 +36,13 @@
                         >Roles and permissions</a
                     >
                 @endcan
+                @can ('admin.content.view')
+                    <a
+                        class="rounded-lg border border-slate-600 px-4 py-2 hover:bg-slate-800"
+                        href="{{ route('admin.content.index') }}"
+                        >Public content</a
+                    >
+                @endcan
                 <a
                     class="rounded-lg border border-slate-600 px-4 py-2 hover:bg-slate-800"
                     href="{{ route('admin.two-factor.setup') }}"
