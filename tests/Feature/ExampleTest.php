@@ -13,6 +13,11 @@ class ExampleTest extends TestCase
         $response
             ->assertOk()
             ->assertSee('BIZCORE')
-            ->assertSee('Toggle Alpine.js');
+            ->assertSee('Everything You Need. One Hub.')
+            ->assertSee('Toggle Alpine.js')
+            ->assertSee('System theme')
+            ->assertSee('data-theme-control', false)
+            ->assertSee('role="tablist"', false)
+            ->assertSee('aria-labelledby="accessibility-dialog-title"', false);
     }
 }

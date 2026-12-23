@@ -4,7 +4,7 @@
 
 BIZCORE is an all-in-one SaaS workspace for AI assistance, messaging, scheduling, documents, storage, and apps.
 
-> **Status:** The owner confirmed the Codespaces preview opens. Prompt 5 section 1 (admin access and roles) is implemented on its feature branch; later portal sections remain pending the owner's instruction to continue.
+> **Status:** The owner confirmed the Codespaces preview opens. Admin access and roles are implemented. Prompt 2 section 1 establishes the shared design system; later sections remain pending the owner's instruction to continue.
 
 ## Features planned
 
@@ -55,6 +55,10 @@ These approved starting values are product requirements, not configured billing 
 - **Database:** MariaDB in Codespaces; MySQL in CI
 - **Development:** GitHub Codespaces
 - **Planned integrations:** Cloudflare R2, Resend, and Stripe (test mode only)
+
+## Design system
+
+The shared Blade components live under `resources/views/components/ui`. They cover buttons, cards, forms and fields, dialogs, dropdowns, tables, tabs, navigation, notifications, tooltips, badges, app icons, loading, empty, and error states. The site supports light, dark, and system themes with visible keyboard focus, responsive layouts, and reduced-motion support. The theme preview stores a manual choice in the current browser; account-wide appearance settings are reserved for the settings section.
 
 ## Start development
 
