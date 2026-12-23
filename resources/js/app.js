@@ -141,3 +141,62 @@ document.querySelectorAll('[data-tabs]').forEach((tabSet) => {
             tabs[0],
     );
 });
+
+const billingFrequency = document.querySelector('[data-billing-frequency]');
+const currencyFormatter = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+});
+
+if (billingFrequency instanceof HTMLSelectElement) {
+    const updatePlanPrices = () => {
+        const yearly = billingFrequency.value === 'yearly';
+
+        document.querySelectorAll('[data-plan-card]').forEach((card) => {
+            const price = card.querySelector('[data-plan-price]');
+            const term = card.querySelector('[data-plan-term]');
+            const equivalent = card.querySelector('[data-plan-equivalent]');
+            const savings = card.querySelector('[data-plan-savings]');
+            const monthlyCents = Number(card.dataset.monthlyPrice);
+            const yearlyCents = card.dataset.yearlyPrice;
+
+            if (!(price instanceof HTMLElement) || !(term instanceof HTMLElement)) {
+                throw new Error('Membership plan card is missing its price display.');
+            }
+
+            if (yearly && yearlyCents === '') {
+                price.textContent = 'Not available';
+                term.textContent = 'Annual billing unavailable';
+                if (equivalent instanceof HTMLElement) {
+                    equivalent.textContent = '';
+                }
+                if (savings instanceof HTMLElement) {
+                    savings.textContent = '';
+                }
+
+                return;
+            }
+
+            const cents = yearly ? Number(yearlyCents) : monthlyCents;
+            price.textContent = currencyFormatter.format(cents / 100);
+            term.textContent = yearly ? 'per year' : 'per month';
+
+            if (equivalent instanceof HTMLElement) {
+                equivalent.textContent = yearly
+                    ? `${currencyFormatter.format(cents / 12 / 100)} per month, billed yearly`
+                    : '';
+            }
+
+            if (savings instanceof HTMLElement) {
+                const savedCents = monthlyCents * 12 - Number(yearlyCents);
+                savings.textContent =
+                    yearly && yearlyCents !== '' && savedCents > 0
+                        ? `Save ${currencyFormatter.format(savedCents / 100)} per year`
+                        : '';
+            }
+        });
+    };
+
+    billingFrequency.addEventListener('change', updatePlanPrices);
+    updatePlanPrices();
+}

@@ -157,6 +157,17 @@ body {
     color: var(--ui-subtle);
 }
 
+.ui-link {
+    color: var(--ui-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.ui-accent-text {
+    color: var(--ui-accent);
+}
+
 .ui-input {
     width: 100%;
     border: 1px solid var(--ui-border);

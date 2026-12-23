@@ -14,7 +14,8 @@
     "portsAttributes": {
         "8000": {
             "label": "Laravel",
-            "onAutoForward": "notify"
+            "onAutoForward": "notify",
+            "visibility": "public"
         }
     },
     "customizations": {

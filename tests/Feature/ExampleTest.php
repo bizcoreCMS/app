@@ -3,9 +3,20 @@
 namespace Tests\Feature;
 
 use Tests\TestCase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Database\Seeders\PublicWebsiteSeeder;
 
 class ExampleTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(PublicWebsiteSeeder::class);
+    }
+
     public function test_the_application_returns_a_successful_response(): void
     {
         $response = $this->get('/');
@@ -14,10 +25,8 @@ class ExampleTest extends TestCase
             ->assertOk()
             ->assertSee('BIZCORE')
             ->assertSee('Everything You Need. One Hub.')
-            ->assertSee('Toggle Alpine.js')
-            ->assertSee('System theme')
-            ->assertSee('data-theme-control', false)
-            ->assertSee('role="tablist"', false)
-            ->assertSee('aria-labelledby="accessibility-dialog-title"', false);
+            ->assertSee('Sign-up paused')
+            ->assertSee('Sign in')
+            ->assertSee('rel="canonical"', false);
     }
 }

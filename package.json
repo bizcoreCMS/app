@@ -26,6 +26,26 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
-        "bootstrap-icons": "^1.13.2"
-    }
+        "bootstrap-icons": "^1.13.2",
+        "hostinger-mail-api-sdk": "^1.22.3"
+    },
+    "name": "workspace",
+    "version": "1.0.0",
+    "description": "**Everything You Need. One Hub.**",
+    "main": "eslint.config.js",
+    "directories": {
+        "doc": "docs",
+        "test": "tests"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/bizcoreCMS/app.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/bizcoreCMS/app/issues"
+    },
+    "homepage": "https://github.com/bizcoreCMS/app#readme"
 }

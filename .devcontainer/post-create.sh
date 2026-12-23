@@ -5,6 +5,8 @@ if [[ ! -f .env ]]; then
     cp .env.example .env
 fi
 
+git lfs install
+
 if grep -q '^DB_PASSWORD=replace-with-local-database-password$' .env; then
     sed -i 's/^DB_PASSWORD=.*/DB_PASSWORD=local-dev-password/' .env
 fi
