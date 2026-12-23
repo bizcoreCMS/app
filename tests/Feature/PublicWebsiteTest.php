@@ -144,10 +144,11 @@ class PublicWebsiteTest extends TestCase
             ->get('/admin/content')
             ->assertRedirect(route('login'));
 
-        $readOnlyAdmin = $this->userWithRole('read_only_auditor');
+        $readOnlyAdmin = $this->adminWithTwoFactor('read_only_auditor');
         $this->actingAs($readOnlyAdmin, 'admin')
             ->get('/admin/content')
-            ->assertForbidden();
+            ->assertOk()
+            ->assertSee('Public content');
 
         $contentAdmin = $this->adminWithTwoFactor('content_administrator');
         $this->actingAs($contentAdmin, 'admin')

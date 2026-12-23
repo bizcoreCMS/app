@@ -63,7 +63,9 @@ class PublicContentController extends Controller
             'slug' => $page->slug,
         ]);
 
-        return back()->with('status', 'Draft saved. Published content remains unchanged until you publish it.');
+        return redirect()
+            ->route('admin.content.edit', $page)
+            ->with('status', 'Draft saved. Published content remains unchanged until you publish it.');
     }
 
     public function publish(
@@ -94,7 +96,9 @@ class PublicContentController extends Controller
             'slug' => $page->slug,
         ]);
 
-        return back()->with('status', 'The public page is published.');
+        return redirect()
+            ->route('admin.content.edit', $page)
+            ->with('status', 'The public page is published.');
     }
 
     public function unpublish(
@@ -112,7 +116,9 @@ class PublicContentController extends Controller
             'slug' => $page->slug,
         ]);
 
-        return back()->with('status', 'The page is no longer publicly available.');
+        return redirect()
+            ->route('admin.content.edit', $page)
+            ->with('status', 'The page is no longer publicly available.');
     }
 
     public function reviewLegal(
@@ -142,7 +148,9 @@ class PublicContentController extends Controller
             'slug' => $page->slug,
         ]);
 
-        return back()->with('status', 'The legal draft is marked as reviewed. It is still unpublished until you publish it.');
+        return redirect()
+            ->route('admin.content.edit', $page)
+            ->with('status', 'The legal draft is marked as reviewed. It is still unpublished until you publish it.');
     }
 
     private function actor(Request $request): User
